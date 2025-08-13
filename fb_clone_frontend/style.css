@@ -1,0 +1,80 @@
+:root{
+  --bg:#0f141a; --panel:#111826; --soft:#1b2433;
+  --text:#e6eaf0; --muted:#9aa4b2; --primary:#1877f2; --accent:#42b72a;
+  --border: rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial}
+img{max-width:100%;display:block}
+button{cursor:pointer}
+.app{min-height:100%}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:28px;height:28px}
+.title{font-weight:800;letter-spacing:.2px}
+.search input{padding:10px 12px;border-radius:20px;border:1px solid var(--border);background:#0b111a;color:var(--text);min-width:240px}
+.actions button{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:10px;margin-left:6px}
+
+.layout{display:grid;grid-template-columns:260px 1fr 320px;gap:12px;max-width:1200px;margin:12px auto;padding:0 8px}
+.left,.right{display:grid;gap:12px;height:fit-content;position:sticky;top:56px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.profile-card{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center}
+.avatar{width:60px;height:60px;border-radius:999px;background:#222;object-fit:cover}
+.avatar.small{width:36px;height:36px}
+.profile-info h3{margin:0}
+.primary{background:var(--primary);border:none;color:white;padding:8px 12px;border-radius:10px;font-weight:700}
+.inline{display:flex;gap:10px;align-items:center}
+
+.menu{display:grid;gap:6px}
+.menu-item{background:transparent;border:1px solid var(--border);color:var(--text);padding:10px;border-radius:10px;text-align:left}
+.menu-item.active{background:#0b111a;border-color:#223247}
+
+.main{display:grid;gap:12px}
+.feed{display:grid;gap:12px}
+.composer .composer-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.composer input[type=text]{flex:1;padding:12px;border-radius:20px;border:1px solid var(--border);background:#0b111a;color:var(--text)}
+.btn-file{border:1px dashed var(--border);padding:6px 10px;border-radius:10px;display:inline-block;color:var(--muted)}
+.composer-actions{display:flex;justify-content:space-between;align-items:center}
+
+.post .post-head{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center}
+.post .meta .author{font-weight:700}
+.post .meta .time{color:var(--muted);font-size:12px}
+.post .post-img{display:none;width:100%;border-radius:10px;margin-top:8px}
+.post-actions{display:flex;gap:6px;margin-top:6px}
+.icon-btn{background:#0b111a;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px}
+.comment-composer{display:flex;gap:6px;margin-top:8px}
+.comment-input{flex:1;padding:8px;border-radius:999px;border:1px solid var(--border);background:#0b111a;color:var(--text)}
+.send-comment{padding:8px 12px;border-radius:999px;border:none;background:var(--primary);color:#fff}
+.comments{display:grid;gap:6px;margin-top:6px}
+.comment{display:grid;grid-template-columns:28px 1fr;gap:6px}
+.comment .avatar{width:28px;height:28px}
+.comment .bubble{background:#0b111a;border:1px solid var(--border);padding:6px 10px;border-radius:12px}
+.list{display:grid;gap:8px}
+.trends{display:grid;gap:6px;padding-left:16px}
+
+.messages{display:grid;grid-template-columns:260px 1fr;gap:12px}
+.messages-sidebar{border-right:1px solid var(--border)}
+.chat-window{height:360px;overflow:auto;display:grid;gap:6px;padding-right:6px}
+.chat-bubble{max-width:75%;padding:8px 10px;border-radius:12px;border:1px solid var(--border)}
+.chat-bubble.me{justify-self:end;background:#0b111a}
+.chat-bubble.them{justify-self:start;background:#152033}
+.chat-composer{display:flex;gap:8px;margin-top:8px}
+.chat-composer input{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:#0b111a;color:var(--text)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;margin:6px 0 4px 0;color:var(--muted)}
+textarea,input,select{color:var(--text)}
+.preview h3{margin-top:0}
+
+.right .card h3{margin-top:0}
+
+@media (max-width: 1000px){
+  .layout{grid-template-columns:260px 1fr}
+  .right{display:none}
+}
+@media (max-width: 720px){
+  .layout{grid-template-columns:1fr}
+  .left{position:static}
+}
